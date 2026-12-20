@@ -1,0 +1,84 @@
+\documentclass[12pt]{article}
+
+% ====================== Paquetes
+\usepackage{titlesec}                  % títulos de sección con línea inferior
+\usepackage{enumitem}                  % listas compactas sin márgenes extra
+\usepackage[hidelinks]{hyperref}       % enlaces clicables sin recuadros
+\usepackage{tgtermes}                  % tipografía serif (Termes)
+\usepackage[a4paper, margin=0.6in]{geometry} % tamaño de hoja y márgenes
+
+% Archivos de la plantilla (paquetes locales .sty)
+\usepackage{cv_style}                  % comandos de formato (\dateditem, \header, ...)
+\usepackage{cv_data}                   % entradas del CV (educación, experiencia, proyectos)
+
+% ====================== Formatos
+
+\pagestyle{empty}                      % sin número de página
+
+\setlength{\parindent}{0pt}            % sin sangría de párrafo
+
+% Títulos de sección: tamaño \lettersize, mayúsculas, negrita y línea inferior
+\titleformat{\section}
+  {\normalfont\fontsize{\lettersize}{\lettersize}\bfseries\uppercase}
+  {}{0em}{}
+  [\titlerule]
+
+% Espacio sobre el título y bajo la línea (proporcional a \lettersize)
+\titlespacing*{\section}{0pt}{5pt}{\fpeval{\lettersize * 0.5}pt}
+
+% ====================== Curriculum
+
+\begin{document}
+
+% Cabecera: nombre, ubicación, correo, (URL, texto visible) de LinkedIn y GitHub
+\header
+    {John Doe}
+    {Ciudad de Ejemplo, País}
+    {john.doe@example.com}
+    {https://www.linkedin.com/in/john-doe}{linkedin.com/in/john-doe}
+    {https://github.com/johndoe}{github.com/johndoe}
+
+% ------------------------------------------------------------
+% Cada sección imprime solo lo que le sirve al puesto.
+% cv_data.sty trae más entradas de las que caben en una página:
+% comenta las que no uses y descomenta las que necesites.
+% ------------------------------------------------------------
+
+\section{Educación}
+\eduPrincipalCursos
+% \eduPrincipal          % versión sin materias relevantes
+
+\section{Experiencia}
+\expMLAnalyst
+\expConsultorIA
+% \expDataScientist     % descomentar si el puesto pide análisis de datos de negocio
+% \expAyudanteCatedra   % versión consolidada de las ayudantías
+% \expAyudanteCatedraIA % versión granular: una sola cátedra
+
+\section{Proyectos}
+\projRAG
+\projClasificadorTexto
+% \projAgenteAutomatizacion
+% \projClasificadorImagenes
+% \projAPIRest
+% \projOpenSource
+
+\section{Habilidades Técnicas}
+% Las habilidades se escriben aquí, no en cv_data.sty: cambian en cada
+% postulación. skills.txt es el banco de donde elegirlas.
+\cvlist{
+    \labeleditem{IA \& Machine Learning}{PyTorch, scikit-learn, Hugging Face Transformers, CNN, MLP, Feature Engineering, evaluación de modelos.}
+    \labeleditem{IA Generativa}{LangChain, RAG, embeddings, bases de datos vectoriales (pgvector, Chroma), Prompt Engineering, APIs de OpenAI y Gemini.}
+    \labeleditem{Datos \& MLOps}{Python, SQL (PostgreSQL), Pandas, NumPy, ETL / ELT, Airflow, dbt, FastAPI, Docker, MLflow, Git.}
+    \labeleditem{Idiomas}{Español (Nativo), Inglés C1.}
+}
+
+\section{Certificaciones \& Actividades}
+\cvlist{
+    \certMachineLearning
+    \certSQL
+    \actClubIA
+    % \certIngles
+}
+
+\end{document}

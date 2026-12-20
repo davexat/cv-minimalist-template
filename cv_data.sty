@@ -1,0 +1,231 @@
+%% ============================================================
+%% cv_data.sty -- CATÁLOGO DE ENTRADAS DEL CV
+%% ============================================================
+%% Aquí viven TODAS las entradas posibles (educación, experiencia,
+%% proyectos, certificaciones). main.tex elige cuáles se imprimen:
+%% esta plantilla trae más entradas de las que caben en una página
+%% a propósito, para que solo actives lo relevante al puesto.
+%%
+%% Para añadir una entrada nueva, copia un bloque \newcommand y
+%% cambia los 5 argumentos de \dateditem:
+%%   1. Institución / empresa / nombre del proyecto
+%%   2. Ubicación (o "Remoto" / "Open Source")
+%%   3. Cargo, título o stack tecnológico
+%%   4. Fechas ("Ene 2026 -- Presente")
+%%   5. Cuerpo: bullets con \cvlist, texto, o {} si no hay nada
+%%
+%% Las habilidades NO van aquí: cambian según el puesto y se
+%% escriben directamente en main.tex (ver skills.txt).
+%% ============================================================
+
+\RequirePackage{cv_style} % permite usar este paquete de forma aislada
+
+%% ============================================================
+%% EDUCACIÓN
+%% ============================================================
+
+% Versión sin materias relevantes (CV corto)
+\newcommand{\eduPrincipal}{%
+\dateditem
+    {Universidad de Ejemplo}%
+    {Ciudad de Ejemplo, País}%
+    {Ingeniería en Ciencias de la Computación (8.\textsuperscript{o} semestre)}%
+    {Mar 2023 -- Presente}%
+    {}%
+}
+
+% Versión con materias relevantes (útil para perfiles junior o de IA)
+\newcommand{\eduPrincipalCursos}{%
+\dateditem
+    {Universidad de Ejemplo}%
+    {Ciudad de Ejemplo, País}%
+    {Ingeniería en Ciencias de la Computación (8.\textsuperscript{o} semestre)}%
+    {Mar 2023 -- Presente}%
+    {\\[2pt]\normaltext{Materias relevantes: Aprendizaje Automático, Procesamiento de Lenguaje Natural, Visión por Computador, Bases de Datos, Estadística, Álgebra Lineal.}}%
+}
+
+%% ============================================================
+%% BULLETS REUTILIZABLES
+%% ============================================================
+%% Se escriben una vez y se reutilizan en varias experiencias.
+%% Si un bullet solo sirve para un puesto, escríbelo inline.
+
+\newcommand{\bMLExperimentos}{\item \normaltext{Entrené y evalué modelos de clasificación con PyTorch y scikit-learn, registrando experimentos en MLflow y mejorando el F1-score en 12\%.}}
+\newcommand{\bRAGAsistente}{\item \normaltext{Implementé un asistente RAG con LangChain y pgvector sobre 5\,000 documentos internos, reduciendo el tiempo de búsqueda de información en 60\%.}}
+\newcommand{\bPipelinesDatos}{\item \normaltext{Automaticé pipelines ETL con Airflow y dbt para consolidar datos de cuatro fuentes en un almacén analítico.}}
+\newcommand{\bAPIModelos}{\item \normaltext{Expuse modelos como API con FastAPI y Docker, con validación de entrada y pruebas automatizadas.}}
+\newcommand{\bDocenciaMentoria}{\item \normaltext{Guié y evalué a más de 80 estudiantes en fundamentos de programación y ciencia de datos, revisando sus proyectos prácticos.}}
+
+%% ============================================================
+%% EXPERIENCIA
+%% ============================================================
+
+\newcommand{\expMLAnalyst}{%
+\dateditem
+    {TechNova Labs}%
+    {Ciudad de Ejemplo, País}%
+    {Analista de Machine Learning}%
+    {Feb 2026 -- Abr 2026}%
+    {%
+        \cvlist{
+            \bMLExperimentos
+            \bPipelinesDatos
+        }%
+    }%
+}
+
+\newcommand{\expDataScientist}{%
+\dateditem
+    {DataBridge Consulting}%
+    {Remoto}%
+    {Científico de Datos (prácticas profesionales)}%
+    {Jun 2025 -- Dic 2025}%
+    {%
+        \cvlist{
+            \item \normaltext{Construí modelos de propensión de compra y segmentación de clientes (XGBoost, K-Means) sobre 200\,000 registros.}
+            \item \normaltext{Presenté resultados en dashboards de Power BI para equipos de negocio no técnicos.}
+        }%
+    }%
+}
+
+\newcommand{\expConsultorIA}{%
+\dateditem
+    {Consultoría Independiente}%
+    {Remoto}%
+    {Consultor de IA (freelance)}%
+    {Ene 2025 -- Presente}%
+    {%
+        \cvlist{
+            \bRAGAsistente
+            \bAPIModelos
+        }%
+    }%
+}
+
+% Variante granular: una sola cátedra (cuando interesa destacar la materia)
+\newcommand{\expAyudanteCatedraIA}{%
+\dateditem
+    {Universidad de Ejemplo}%
+    {Ciudad de Ejemplo, País}%
+    {Ayudante de Cátedra -- Aprendizaje Automático}%
+    {May 2026 -- Sep 2026}%
+    {%
+        \cvlist{
+            \item \normaltext{Califiqué talleres y proyectos de modelos supervisados según rúbricas establecidas.}
+        }%
+    }%
+}
+
+% Variante consolidada: agrupa varias cátedras en una sola entrada
+\newcommand{\expAyudanteCatedra}{%
+\dateditem
+    {Universidad de Ejemplo}%
+    {Ciudad de Ejemplo, País}%
+    {Ayudante de Cátedra (Programación, Ciencia de Datos, Aprendizaje Automático)}%
+    {Oct 2024 -- Presente}%
+    {%
+        \cvlist{
+            \bDocenciaMentoria
+        }%
+    }%
+}
+
+%% ============================================================
+%% PROYECTOS
+%% ============================================================
+
+\newcommand{\projRAG}{%
+\dateditem
+    {Asistente RAG sobre Documentación Técnica}%
+    {Ciudad de Ejemplo, País}%
+    {Python, LangChain, pgvector}%
+    {Ene 2026}%
+    {%
+        \cvlist{
+            \item \normaltext{Desarrollé un chatbot que responde preguntas sobre manuales internos usando embeddings y búsqueda semántica.}
+            \item \normaltext{Evalué la calidad de las respuestas con RAGAS y ajusté el chunking para reducir alucinaciones.}
+            \labeleditem{Repositorio}{\href{https://github.com/johndoe/rag-assistant}{github.com/johndoe/rag-assistant}}
+        }%
+    }%
+}
+
+\newcommand{\projClasificadorImagenes}{%
+\dateditem
+    {Clasificador de Imágenes con CNN}%
+    {Ciudad de Ejemplo, País}%
+    {Python, PyTorch}%
+    {Sep 2025}%
+    {%
+        \cvlist{
+            \item \normaltext{Entrené una red convolucional para clasificar 10 categorías de imágenes, alcanzando 94{,}2\% de accuracy con data augmentation.}
+            \labeleditem{Repositorio}{\href{https://github.com/johndoe/cnn-classifier}{github.com/johndoe/cnn-classifier}}
+        }%
+    }%
+}
+
+\newcommand{\projAgenteAutomatizacion}{%
+\dateditem
+    {Agente de Noticias con IA}%
+    {Remoto}%
+    {n8n, Gemini API, JavaScript}%
+    {Ago 2025}%
+    {%
+        \cvlist{
+            \item \normaltext{Desarrollé en equipo un pipeline que recolecta noticias vía RSS, genera resúmenes con la API de Gemini y los publica en LinkedIn, orquestado con n8n.}
+            \labeleditem{Repositorio}{\href{https://github.com/johndoe/news-agent}{github.com/johndoe/news-agent}}
+        }%
+    }%
+}
+
+\newcommand{\projAPIRest}{%
+\dateditem
+    {API REST para Inferencia de Modelos}%
+    {Ciudad de Ejemplo, País}%
+    {FastAPI, Docker, PostgreSQL}%
+    {Jul 2025}%
+    {%
+        \cvlist{
+            \item \normaltext{Desarrollé una API con autenticación, validación de datos y endpoints de predicción, y la desplegué en contenedores.}
+            \labeleditem{Repositorio}{\href{https://github.com/johndoe/ml-api}{github.com/johndoe/ml-api}}
+        }%
+    }%
+}
+
+\newcommand{\projClasificadorTexto}{%
+\dateditem
+    {Clasificador de Reseñas con NLP}%
+    {Ciudad de Ejemplo, País}%
+    {Python, Hugging Face Transformers, PyTorch}%
+    {Nov 2025}%
+    {%
+        \cvlist{
+            \item \normaltext{Ajusté un modelo BERT en español con LoRA sobre 12\,000 reseñas, alcanzando un F1-score de 0{,}91 en la clase minoritaria.}
+            \item \normaltext{Desplegué la inferencia como API con FastAPI y validé el modelo con pruebas automatizadas.}
+            \labeleditem{Repositorio}{\href{https://github.com/johndoe/nlp-clasificador}{github.com/johndoe/nlp-clasificador}}
+        }%
+    }%
+}
+
+\newcommand{\projOpenSource}{%
+\dateditem
+    {Contribución Open Source -- Hugging Face Transformers}%
+    {Open Source}%
+    {Python, Git}%
+    {Oct 2025}%
+    {%
+        \cvlist{
+            \item \normaltext{Corregí un error de tokenización en un pipeline de traducción e implementé pruebas unitarias; el cambio fue fusionado por los mantenedores.}
+            \labeleditem{Pull request}{\href{https://github.com/johndoe/example-pr}{github.com/johndoe/example-pr}}
+        }%
+    }%
+}
+
+%% ============================================================
+%% CERTIFICACIONES Y ACTIVIDADES
+%% ============================================================
+%% Son \labeleditem: (etiqueta = emisor + fecha) y (texto = nombre).
+
+\newcommand{\certMachineLearning}{\labeleditem{DeepLearning.AI (Ago 2026)}{Machine Learning Specialization -- \href{https://example.com/certificado}{certificado}.}}
+\newcommand{\certSQL}{\labeleditem{DataCamp (Feb 2025)}{SQL Associate -- \href{https://example.com/certificado}{certificado}.}}
+\newcommand{\certIngles}{\labeleditem{EFSet (Ene 2025)}{Inglés C1 (66/100) -- \href{https://example.com/certificado}{certificado}.}}
+\newcommand{\actClubIA}{\labeleditem{Club de Inteligencia Artificial (desde Dic 2024)}{Miembro activo; proyectos de ML y análisis de datos.}}

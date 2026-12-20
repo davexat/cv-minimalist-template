@@ -1,0 +1,75 @@
+% ============================================================
+% cv_style.sty -- COMANDOS DE FORMATO DE LA PLANTILLA
+% ============================================================
+% No contiene datos: solo la API que usan main.tex y cv_data.sty.
+% ============================================================
+
+% ====================== Variables
+
+% Tamaño base de letra en pt. Cambiarlo reescala todo el documento:
+% texto, títulos (main.tex) y espaciado entre secciones.
+\newcommand{\lettersize}{12}
+
+% ====================== Comandos auxiliares
+
+% Texto normal y negrita con el tamaño base. Se agrupan entre llaves
+% para que el cambio de fuente no se filtre fuera del comando.
+\newcommand{\normaltext}[1]{%
+    {\normalfont\fontsize{\lettersize}{\lettersize}\selectfont #1}%
+}
+
+\newcommand{\bftext}[1]{%
+    {\normalfont\fontsize{\lettersize}{\lettersize}\bfseries\selectfont #1}%
+}
+
+% Separación vertical al final de cada bloque (fecha, item, lista).
+\newcommand{\blocksep}{5pt}
+
+% ====================== API pública
+
+% Entrada con fechas (educación, experiencia, proyectos).
+% Uso: \dateditem{institución}{ubicación}{cargo o stack}{fechas}{cuerpo}
+%   - institución: en mayúsculas y negrita (izquierda)
+%   - ubicación:   alineada a la derecha
+%   - cargo/stack:     en negrita (izquierda)
+%   - fechas:          en cursiva (derecha)
+%   - cuerpo:          párrafo(s) debajo; usar {} si no hay contenido
+\newcommand{\dateditem}[5]{%
+    {\bftext{\MakeUppercase{#1}}}%
+    \hfill \normaltext{#2} \\
+    \bftext{#3} \hfill \normaltext{\textit{#4}}
+    #5
+    \par\addvspace{\blocksep}%
+}
+
+% Lista de viñetas compacta (sin márgenes ni espacio extra).
+% Uso: \cvlist{\item ... \item ...}
+% Sirve para bullets de experiencia y para listas etiqueta/valor.
+\newcommand{\cvlist}[1]{%
+    \begin{itemize}[leftmargin=*, nosep, topsep=0pt, parsep=0pt]
+        #1
+    \end{itemize}%
+    \par\addvspace{\blocksep}%
+}
+
+% Par etiqueta en negrita + texto normal.
+% Uso: \labeledtext{Etiqueta}{texto}
+\newcommand{\labeledtext}[2]{%
+    \bftext{#1:} \normaltext{#2}
+}
+
+% Ítem de lista con etiqueta (usado en habilidades y certificaciones).
+% Uso: \labeleditem{Etiqueta}{texto}
+\newcommand{\labeleditem}[2]{%
+    \item \labeledtext{#1}{#2}
+}
+
+% Cabecera del CV: nombre grande centrado y línea de contacto.
+% Uso: \header{nombre}{ubicación}{correo}{url1}{texto1}{url2}{texto2}
+% Cada par (url, texto) crea un enlace clicable con el texto visible.
+\newcommand{\header}[7]{%
+    \begin{center}
+        {\fontsize{\fpeval{\lettersize * 1.7}}{0}\selectfont #1} \\ [4pt]
+        \normaltext{#2 $|$ #3 $|$ \href{#4}{#5} $|$ \href{#6}{#7}}
+    \end{center}
+}

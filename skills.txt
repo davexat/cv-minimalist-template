@@ -1,0 +1,118 @@
+Lenguajes de programación
+
+Python
+SQL
+TypeScript
+JavaScript
+R
+Bash
+
+Machine Learning e Inteligencia Artificial
+
+PyTorch
+TensorFlow / Keras
+scikit-learn
+XGBoost / LightGBM
+Hugging Face Transformers
+OpenCV
+Regresión lineal y logística
+K-Means
+PCA
+Perceptrón multicapa (MLP)
+CNN
+RNN / LSTM
+Feature Engineering
+Evaluación de modelos
+Validación cruzada
+
+LLMs e IA Generativa
+
+OpenAI API
+Gemini API
+Claude API
+Prompt Engineering
+RAG (Retrieval-Augmented Generation)
+Fine-tuning (LoRA / QLoRA)
+Embeddings
+Bases de datos vectoriales (Pinecone, Chroma, pgvector)
+Function Calling
+Agentes (LangChain, LangGraph, LlamaIndex)
+Model Context Protocol (MCP)
+n8n
+Evaluación de prompts (RAGAS, DeepEval)
+
+Datos y análisis
+
+Pandas
+NumPy
+Polars
+PySpark
+Matplotlib
+Seaborn
+Plotly
+Power BI
+Looker Studio
+Microsoft Excel
+
+Ingeniería de datos
+
+ETL / ELT
+Data Cleaning
+Data Modeling
+Data Pipelines
+Apache Airflow
+dbt
+Apache Kafka
+REST APIs
+Web Scraping (BeautifulSoup, Scrapy)
+JSON / CSV
+Parquet
+
+MLOps, DevOps y cloud
+
+Docker / Docker Compose
+Kubernetes
+MLflow
+Weights & Biases
+DVC
+FastAPI
+Git / GitHub
+CI/CD (GitHub Actions)
+AWS (SageMaker, S3, Lambda, EC2)
+Google Cloud Vertex AI
+Azure Machine Learning
+Linux
+
+Bases de datos y almacenamiento
+
+PostgreSQL
+MySQL
+MongoDB
+Redis
+Firebase / Firestore
+Supabase
+
+Desarrollo web
+
+React
+Next.js
+Django / Django REST Framework
+Flask
+Streamlit
+Gradio
+Tailwind CSS
+
+Testing y calidad de software
+
+Pytest
+Unit Testing
+Integration Testing
+Playwright
+Postman
+Debugging
+Análisis estático de código (SonarQube)
+
+Idiomas
+
+Español Nativo
+Inglés C1 (EFSet 66/100)

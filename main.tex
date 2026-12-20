@@ -4,8 +4,13 @@
 \usepackage{titlesec}                  % títulos de sección con línea inferior
 \usepackage{enumitem}                  % listas compactas sin márgenes extra
 \usepackage[hidelinks]{hyperref}       % enlaces clicables sin recuadros
-\usepackage{tgtermes}                  % tipografía serif (Termes)
 \usepackage[a4paper, margin=0.6in]{geometry} % tamaño de hoja y márgenes
+\usepackage[none]{hyphenat}            % separación silábica desactivada
+\emergencystretch=3em
+\usepackage[T1]{fontenc}               % codificación de fuentes (texto extraíble)
+\usepackage{tgtermes}                  % tipografía serif (Termes)
+\input{glyphtounicode}                 % mapa de glifos a Unicode
+\pdfgentounicode=1                     % PDF copiable y legible por ATS (requiere pdflatex)
 
 % Archivos de la plantilla (paquetes locales .sty)
 \usepackage{cv_style}                  % comandos de formato (\dateditem, \header, ...)
@@ -67,13 +72,13 @@
 % Las habilidades se escriben aquí, no en cv_data.sty: cambian en cada
 % postulación. skills.txt es el banco de donde elegirlas.
 \cvlist{
-    \labeleditem{IA \& Machine Learning}{PyTorch, scikit-learn, Hugging Face Transformers, CNN, MLP, Feature Engineering, evaluación de modelos.}
+    \labeleditem{IA y Machine Learning}{PyTorch, scikit-learn, Hugging Face Transformers, CNN, MLP, Feature Engineering, evaluación de modelos.}
     \labeleditem{IA Generativa}{LangChain, RAG, embeddings, bases de datos vectoriales (pgvector, Chroma), Prompt Engineering, APIs de OpenAI y Gemini.}
-    \labeleditem{Datos \& MLOps}{Python, SQL (PostgreSQL), Pandas, NumPy, ETL / ELT, Airflow, dbt, FastAPI, Docker, MLflow, Git.}
+    \labeleditem{Datos y MLOps}{Python, SQL (PostgreSQL), Pandas, NumPy, ETL / ELT, Airflow, dbt, FastAPI, Docker, MLflow, Git.}
     \labeleditem{Idiomas}{Español (Nativo), Inglés C1.}
 }
 
-\section{Certificaciones \& Actividades}
+\section{Certificaciones y Actividades}
 \cvlist{
     \certMachineLearning
     \certSQL

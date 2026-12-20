@@ -27,6 +27,8 @@ pdflatex main.tex
 
 El resultado es `main.pdf`. En Overleaf: crea un proyecto vacío, sube `main.tex`, `cv_style.sty`, `cv_data.sty` y `skills.txt`, y compila `main.tex`.
 
+El PDF genera texto copiable (ToUnicode) y no corta palabras con guiones, pensado para sistemas ATS.
+
 ¿Solo quieres usarla en Overleaf? Descarga el `.zip` de la [última release](https://github.com/davexat/cv-minimalist-template/releases/latest), que contiene únicamente los archivos necesarios.
 
 ## Estructura de archivos
